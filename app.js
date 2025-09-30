@@ -25,6 +25,8 @@ const questions = [
         correctAnswer: 1
     }
 ];
+
+// Cache DOM elements
 const question =document.getElementById("question-id");
 const answerButtons =document.querySelectorAll(".buttons");
 const feedBack = document.getElementById("feed-back");
@@ -33,7 +35,7 @@ const totalScore = document.getElementById("score");
 let currentQuestionIndex = 0;
 let score = 0;
 
-
+//Dispaly questions
 function displayQuestion(currentQuestionIndex){
 
     let currentQuestion = questions[currentQuestionIndex];
@@ -41,45 +43,46 @@ function displayQuestion(currentQuestionIndex){
     answerButtons.forEach((btn ,i )=>{
         btn.textContent = currentQuestion.choices[i];
     });
-    feedBack.textContent = "";
+    feedBack.innerHTML = "";
 };
 
+//Validate if the selected button is a corrrect answer
 function answerQuestion(index){
     
-         let currentQuestion = questions[currentQuestionIndex];
+    let currentQuestion = questions[currentQuestionIndex];
                 
-                if (index === currentQuestion.correctAnswer){
+    if (index === currentQuestion.correctAnswer){
                     
-                    feedBack.textContent =`Your answer is CORRECT`;
-                    score += 1;
-                    console.log(score);
-                }
-                else{
-                    //console.log(score);
-                    feedBack.textContent ="Your answer is INCORRECT";
-                    
-                }
-                
-           
-    };
-answerButtons.forEach((btn ,index )=>{
+        feedBack.textContent =`Your answer is CORRECT`;
+        score += 1;
+    }
+    else{
+    feedBack.textContent ="Your answer is INCORRECT";       
+    }            
+};
 
-btn.addEventListener("click",()=> answerQuestion(index));
+//choosing answer; button click should call for validation answerQusetion();
+answerButtons.forEach((btn ,index )=>{
+    btn.addEventListener("click",()=> answerQuestion(index));
 });
 
+// Clicking Next should display next question
 nextQuestion.addEventListener("click",()=>{
     currentQuestionIndex++;
+
     if(currentQuestionIndex < questions.length){
     displayQuestion(currentQuestionIndex);
     }
+    //End of questions
     else{
         question.textContent ="Quiz Completed";
         answerButtons.forEach(btn => (btn.style.display = "none"));
         feedBack.style.display ="none";
         nextQuestion.style.display = "none";
-        totalScore.textContent = `Your total score is ${score}`;
+        totalScore.innerHTML = `Your total score is <b>${score}</b> out of <b>${questions.length}</b>`;
     }
         
 });
-// Start the app
+
+// Load the app
 displayQuestion(currentQuestionIndex);
